@@ -1,8 +1,8 @@
 {
-  "versionCode": 38,
-  "versionName": "1.0.38",
+  "versionCode": 39,
+  "versionName": "1.0.39",
   "notes": {
-    "ro": "Martori de bord noi",
-    "en": "New dashboard lights"
+    "ro": "Adaugare vulcanizari.mobile.",
+    "en": "Add mobile tire repair services."
   }
 }
