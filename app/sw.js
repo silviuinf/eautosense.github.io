@@ -1,0 +1,26 @@
+// Service worker comun pentru variantele web (iPhone) ale aplicațiilor eSense.
+// Numele memoriei și lista fișierelor de bază sunt completate de scriptul de construire.
+const CACHE = 'eautosense-1bdfcd21b4';
+const CORE = ["./", "index.html", "harta.romania.js", "services.json", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+
+// Doar fișierele aplicației (din folderul ei): întâi din memorie, altfel de pe internet și apoi păstrate.
+// Datele actualizabile de pe GitHub (în afara folderului aplicației) trec neatinse; aplicația le gestionează singură.
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET' || !req.url.startsWith(self.registration.scope)) return;
+  const key = req.mode === 'navigate' ? './' : req;
+  e.respondWith(caches.match(key, {ignoreSearch: true}).then(hit => hit || fetch(req).then(res => {
+    if (res.ok && res.type === 'basic') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
+    return res;
+  })));
+});
