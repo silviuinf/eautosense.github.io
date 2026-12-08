@@ -139,12 +139,15 @@ header{position:sticky;top:0;z-index:10;background:var(--head-bg);color:var(--he
 .svcmap path.sel{fill:var(--g-serv-a) !important;opacity:.75}
 .svcmap path:hover{filter:brightness(.93)}
 .svcmap circle{fill:#d84315;stroke:#fff;pointer-events:none}
-.svcmap .maptools{position:absolute;top:10px;right:10px;display:flex;gap:6px}
-.svcmap .maptools button, .svcmap button.m-mobile{appearance:none;font:inherit;font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.svcmap .maptools button svg, .svcmap button.m-mobile svg{width:16px;height:16px}
-.svcmap .maptools button img.ro-ic{width:19px;height:14px;object-fit:contain}
-.svcmap button.m-mobile{position:absolute;top:10px;left:10px;display:none;color:#f0b400;border-color:#f0b400;z-index:2}
-.svcmap button.m-mobile.on{background:#f0b400;color:#fff;border-color:#f0b400}
+/* butoanele hărții (filtru + Toată țara), mari, pe un rând deasupra hărții */
+.svcmapw{display:flex;align-items:flex-start;justify-content:center;gap:10px;margin:0 auto 4px;max-width:560px}
+.svcmapw .svcmap{flex:1;min-width:0;width:auto;margin:0}
+.mapbar{order:2;flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.mapbar button{appearance:none;font:inherit;font-size:12px;font-weight:600;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:50%;width:44px;height:44px;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.mapbar button svg{width:24px;height:24px;flex:none}
+.mapbar button img.ro-ic{width:28px;height:21px;object-fit:contain}
+.mapbar button.m-mobile{display:none;color:#b88a00;border-color:#f0b400;border-width:2px;}
+.mapbar button.m-mobile.on{background:#f0b400;color:#fff;border-color:#f0b400}
 .mobile-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--g-serv-a);background:var(--g-serv);border-radius:999px;padding:1px 7px 1px 5px;vertical-align:middle}
 .mobile-badge svg{width:12px;height:12px}
 .svc-chips{padding:0 0 8px}
@@ -1215,9 +1218,11 @@ let mapEl = null, uatPaths = new Map(), uatsByCounty = new Map();   // cod -> [p
 function buildMap() {
   if (!HAS_MAP) return null;
   const box = document.createElement('div');
-  box.className = 'svcmap';
-  box.innerHTML = `<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet"><g class="uats">${svgUATs}</g><g class="dots"></g></svg>
-    <div class="maptools"><button type="button" class="m-reset">${MAP_ICON}</button></div><button type="button" class="m-mobile">${CAR_ICON}</button><div class="maplabel"></div><div class="maptip"></div>`;
+  box.className = 'svcmapw';
+  box.innerHTML = `<div class="mapbar"><button type="button" class="m-mobile">${CAR_ICON}</button><button type="button" class="m-reset">${MAP_ICON}</button></div>
+    <div class="svcmap"><svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet"><g class="uats">${svgUATs}</g><g class="dots"></g></svg>
+    <div class="maplabel"></div><div class="maptip"></div></div>`;
+  const card = box.querySelector('.svcmap');
   for (const p of box.querySelectorAll('.uats path')) {
     if (!p.id.includes('_')) continue;
     const code = p.id.split('_').pop().toUpperCase();
@@ -1242,7 +1247,7 @@ function buildMap() {
     if (!p) { tip.style.display = 'none'; return; }
     const n = svcItemsFor(SVC.active || 'service').filter(x => x.code === p.dataset.code && x.city === p.dataset.name).length;
     tip.innerHTML = `<b>${esc(p.dataset.name)}</b>, ${esc(countyName(p.dataset.code))}<small>${t('count_here')(n)}</small>`;
-    const r = box.getBoundingClientRect();
+    const r = card.getBoundingClientRect();
     let x = e.clientX - r.left + 14, y = e.clientY - r.top + 14;
     tip.style.display = 'block';
     if (x + tip.offsetWidth > r.width - 4) x = e.clientX - r.left - tip.offsetWidth - 10;   // nu iese din hartă
@@ -1251,7 +1256,7 @@ function buildMap() {
   });
   uatsG.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
   box._fit = () => {
-    const svg = box.querySelector('svg');
+    const svg = card.querySelector('svg');
     const paths = SVC.code ? (uatsByCounty.get(SVC.code) || []) : null;
     let b = null;
     try { b = paths ? paths.reduce((acc, p) => { const r = p.getBBox(); return acc ? {x1: Math.min(acc.x1, r.x), y1: Math.min(acc.y1, r.y), x2: Math.max(acc.x2, r.x + r.width), y2: Math.max(acc.y2, r.y + r.height)} : {x1: r.x, y1: r.y, x2: r.x + r.width, y2: r.y + r.height}; }, null)
