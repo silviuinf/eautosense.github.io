@@ -147,6 +147,9 @@ header{position:sticky;top:0;z-index:10;background:var(--head-bg);color:var(--he
 .svcmap button.m-mobile.on{background:#f0b400;color:#fff;border-color:#f0b400}
 .mobile-badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;color:var(--g-serv-a);background:var(--g-serv);border-radius:999px;padding:1px 7px 1px 5px;vertical-align:middle}
 .mobile-badge svg{width:12px;height:12px}
+.svc-chips{padding:0 0 8px}
+.m-chip{white-space:nowrap}
+.m-chip svg{width:16px;height:16px;flex:none}
 .svcmap .maplabel{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:700;color:var(--g-serv-a)}
 .svcmap .maptip{position:absolute;display:none;pointer-events:none;z-index:5;background:#333;color:#fff;padding:5px 9px;border-radius:6px;font-size:12px;line-height:1.35;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .svcmap .maptip small{display:block;opacity:.8}
@@ -395,7 +398,7 @@ const UI = {
     tx_route_none: 'Nu am găsit o legătură terestră directă în lista de țări.',
     tx_route_same: 'Alege o altă țară de destinație.', tx_maps: 'Traseu Google Maps',
     tab_svc_service: 'Service', tab_svc_itp: 'ITP', tab_svc_tyres: 'Vulcanizări', tab_svc_tacho: 'Tahografe', tab_svc_dismantle: 'Dezmembrări',
-    all_counties: 'Toate județele', all_cities: 'Toate localitățile', near_me: '📍 Lângă mine', near_on: '📍 Lângă mine ✓',
+    all_counties: 'Toate județele', all_cities: 'Toate localitățile', mobile_chip: 'Vulcanizări mobile', mobile_badge: 'mobilă', near_me: '📍 Lângă mine', near_on: '📍 Lângă mine ✓',
     near_wait: 'Se caută poziția…', near_err: 'Poziția nu este disponibilă (permisiune refuzată sau GPS oprit).',
     near_ok: 'Sortate după distanță', svc_search: 'Caută după nume sau adresă…',
     count_svc: (n, t) => `${n} din ${t} unități`,
@@ -448,7 +451,7 @@ const UI = {
     tx_route_none: 'No direct land link found among the listed countries.',
     tx_route_same: 'Choose a different destination country.', tx_maps: 'Google Maps Route',
     tab_svc_service: 'Service', tab_svc_itp: 'Inspection (ITP)', tab_svc_tyres: 'Tire shops', tab_svc_tacho: 'Tachographs', tab_svc_dismantle: 'Salvage yards',
-    all_counties: 'All counties', all_cities: 'All towns', near_me: '📍 Near me', near_on: '📍 Near me ✓',
+    all_counties: 'All counties', all_cities: 'All towns', mobile_chip: 'Mobile tire service', mobile_badge: 'mobile', near_me: '📍 Near me', near_on: '📍 Near me ✓',
     near_wait: 'Getting your location…', near_err: 'Location unavailable (permission denied or GPS off).',
     near_ok: 'Sorted by distance', svc_search: 'Search by name or address…',
     count_svc: (n, t) => `${n} of ${t} places`,
@@ -501,7 +504,7 @@ const UI = {
     tx_route_none: 'Aucune liaison terrestre directe trouvée parmi les pays listés.',
     tx_route_same: 'Choisissez un autre pays de destination.', tx_maps: 'Itinéraire Google Maps',
     tab_svc_service: 'Garages', tab_svc_itp: 'Contrôle technique (ITP)', tab_svc_tyres: 'Pneus', tab_svc_tacho: 'Tachygraphes', tab_svc_dismantle: 'Casses auto',
-    all_counties: 'Tous les départements', all_cities: 'Toutes les localités', near_me: '📍 Près de moi', near_on: '📍 Près de moi ✓',
+    all_counties: 'Tous les départements', all_cities: 'Toutes les localités', mobile_chip: 'Pneus à domicile', mobile_badge: 'mobile', near_me: '📍 Près de moi', near_on: '📍 Près de moi ✓',
     near_wait: 'Recherche de la position…', near_err: 'Position indisponible (autorisation refusée ou GPS désactivé).',
     near_ok: 'Triés par distance', svc_search: 'Rechercher par nom ou adresse…',
     count_svc: (n, t) => `${n} sur ${t} établissements`,
@@ -554,7 +557,7 @@ const UI = {
     tx_route_none: 'Keine direkte Landverbindung in der Länderliste gefunden.',
     tx_route_same: 'Wählen Sie ein anderes Zielland.', tx_maps: 'Google Maps Route',
     tab_svc_service: 'Werkstätten', tab_svc_itp: 'Hauptuntersuchung (ITP)', tab_svc_tyres: 'Reifendienste', tab_svc_tacho: 'Fahrtenschreiber', tab_svc_dismantle: 'Autoverwerter',
-    all_counties: 'Alle Kreise', all_cities: 'Alle Orte', near_me: '📍 In meiner Nähe', near_on: '📍 In meiner Nähe ✓',
+    all_counties: 'Alle Kreise', all_cities: 'Alle Orte', mobile_chip: 'Mobiler Reifendienst', mobile_badge: 'mobil', near_me: '📍 In meiner Nähe', near_on: '📍 In meiner Nähe ✓',
     near_wait: 'Standort wird ermittelt…', near_err: 'Standort nicht verfügbar (Berechtigung verweigert oder GPS aus).',
     near_ok: 'Nach Entfernung sortiert', svc_search: 'Nach Name oder Adresse suchen…',
     count_svc: (n, t) => `${n} von ${t} Betrieben`,
@@ -607,7 +610,7 @@ const UI = {
     tx_route_none: 'Nessun collegamento terrestre diretto trovato tra i paesi elencati.',
     tx_route_same: 'Scegli un altro paese di destinazione.', tx_maps: 'Percorso Google Maps',
     tab_svc_service: 'Officine', tab_svc_itp: 'Revisione (ITP)', tab_svc_tyres: 'Gommisti', tab_svc_tacho: 'Tachigrafi', tab_svc_dismantle: 'Autodemolizioni',
-    all_counties: 'Tutte le province', all_cities: 'Tutte le località', near_me: '📍 Vicino a me', near_on: '📍 Vicino a me ✓',
+    all_counties: 'Tutte le province', all_cities: 'Tutte le località', mobile_chip: 'Gommista mobile', mobile_badge: 'mobile', near_me: '📍 Vicino a me', near_on: '📍 Vicino a me ✓',
     near_wait: 'Ricerca della posizione…', near_err: 'Posizione non disponibile (permesso negato o GPS spento).',
     near_ok: 'Ordinati per distanza', svc_search: 'Cerca per nome o indirizzo…',
     count_svc: (n, t) => `${n} di ${t} attività`,
@@ -1202,7 +1205,6 @@ const svcPanels = {};
 const PIN_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
 // Filtrul de locație e comun celor 4 categorii: județul (cod, ex. "CJ") și localitatea (UAT de pe hartă).
 const SVC = {code: '', city: '', active: null};
-const MOBILE_QUERY = 'vulcanizare mobila';
 const CAR_ICON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16C5.67 16 5 15.33 5 14.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z"/></svg>';
 const MAP_ICON = '<img class="ro-ic" alt="" src="data:image/png;base64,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">';
 const HAS_MAP = typeof svgUATs !== 'undefined' && typeof judeteInfo !== 'undefined';
@@ -1232,14 +1234,7 @@ function buildMap() {
     else setLocation(p.dataset.code, SVC.city === p.dataset.name ? '' : p.dataset.name);
   });
   box.querySelector('.m-reset').addEventListener('click', () => setLocation('', ''));
-  box.querySelector('.m-mobile').addEventListener('click', () => {
-    const input = document.querySelector('#panel-svc_tyres .search input');
-    if (!input) return;
-    const on = fold(input.value.trim()) === MOBILE_QUERY;
-    input.value = on ? '' : MOBILE_QUERY;
-    input.dispatchEvent(new Event('input', {bubbles: true}));
-    syncMapTools();
-  });
+  box.querySelector('.m-mobile').addEventListener('click', () => { if (svcPanels.tyres) svcPanels.tyres.toggleMobile(); });
   // eticheta la trecerea mouse-ului: localitate, județ și numărul de unități din categoria curentă
   const tip = box.querySelector('.maptip'), uatsG = box.querySelector('.uats');
   uatsG.addEventListener('mousemove', e => {
@@ -1298,8 +1293,7 @@ function syncMapTools() {
   if (!mapEl) return;
   const btn = mapEl.querySelector('.m-mobile');
   btn.style.display = SVC.active === 'tyres' ? 'flex' : 'none';
-  const input = document.querySelector('#panel-svc_tyres .search input');
-  btn.classList.toggle('on', !!input && fold(input.value.trim()) === MOBILE_QUERY);
+  btn.classList.toggle('on', !!(svcPanels.tyres && svcPanels.tyres.mobileOn()));
   btn.title = t('mobile_only');
   btn.setAttribute('aria-label', t('mobile_only'));
 }
@@ -1334,6 +1328,7 @@ function setupServices(cat) {
     <div class="mapslot"></div>
     <div class="search">${SEARCH_ICON}<input type="search" autocomplete="off"></div>
     <div class="toolrow"><button type="button" class="near-btn" aria-pressed="false">${PIN_ICON}</button><select class="f-county"></select><select class="f-city"></select></div>
+    ${cat === 'tyres' ? `<div class="chips svc-chips"><button type="button" class="chip m-chip" aria-pressed="false">${CAR_ICON}<span class="lbl"></span> <span class="n"></span></button></div>` : ''}
     <div class="near-msg"></div>
     <div class="count"></div>
     <ul class="list svc" role="listbox"></ul>
@@ -1341,7 +1336,8 @@ function setupServices(cat) {
     <p class="srcnote updated"></p>`;
   const selCounty = $('.f-county', panel), selCity = $('.f-city', panel), nearBtn = $('.near-btn', panel), nearMsg = $('.near-msg', panel),
         input = $('input', panel), list = $('.list', panel), detail = $('.detail', panel), count = $('.count', panel);
-  let items = [], selected = null, near = false, nearState = '';
+  let items = [], selected = null, near = false, nearState = '', mobileOnly = false;   // mobileOnly: doar vulcanizările mobile (câmpul MOBIL din date)
+  const mChip = $('.m-chip', panel);
   const opt = (v, label, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(label)}</option>`;
   function fillSelects() {
     // fără Diaspora (S) și Nivel național (N), care sunt în judeteInfo dar nu pe hartă
@@ -1357,7 +1353,7 @@ function setupServices(cat) {
   function filtered() {
     const q = fold(input.value.trim());
     let shown = items.filter(x => (!SVC.code || x.code === SVC.code) && (!SVC.city || x.city === SVC.city)
-      && (!q || fold(x.name + ' ' + (x.address || '') + ' ' + (x.city || '')).includes(q)));
+      && (!mobileOnly || x.mobile) && (!q ||fold(x.name + ' ' + (x.address || '') + ' ' + (x.city || '')).includes(q)));
     if (near && myPos) shown = shown.map(x => ({x, d: x.lat ? km(myPos, x) : 1e9})).sort((a, b) => a.d - b.d).map(o => o.x);
     return shown;
   }
@@ -1369,7 +1365,7 @@ function setupServices(cat) {
     list.innerHTML = vis.length ? vis.map(x => `
       <li class="item" role="option" tabindex="0" data-i="${items.indexOf(x)}" aria-selected="${x === selected}">
         <div class="svc-ic">${SVC_ICON[cat]}</div>
-        <div><div class="name">${esc(x.name)}</div><div class="sub">${esc([x.city, x.address].filter(Boolean).join(' · '))}</div></div>
+        <div><div class="name">${esc(x.name)}${x.mobile ? ` <span class="mobile-badge">${CAR_ICON}${t('mobile_badge')}</span>` : ''}</div><div class="sub">${esc([x.city, x.address].filter(Boolean).join(' · '))}</div></div>
         ${myPos && near && x.lat ? `<span class="dist">${fmtKm(km(myPos, x))}</span>` : ''}
       </li>`).join('') : `<li class="item" style="cursor:default"><div class="sub">${t('no_svc')}</div></li>`;
     fitRows(list, 9);
@@ -1383,7 +1379,13 @@ function setupServices(cat) {
   }
   selCounty.addEventListener('change', () => setLocation(selCounty.value, ''));
   selCity.addEventListener('change', () => setLocation(SVC.code, selCity.value));
-  input.addEventListener('input', () => { render(); if (cat === 'tyres') syncMapTools(); });
+  input.addEventListener('input', render);
+  function setMobile(on) {
+    mobileOnly = on; selected = null;
+    if (mChip) mChip.setAttribute('aria-pressed', on);
+    render(); showDetail(); syncMapTools();
+  }
+  if (mChip) mChip.addEventListener('click', () => setMobile(!mobileOnly));
   list.addEventListener('click', e => { const li = e.target.closest('.item[data-i]'); if (li) select(li.dataset.i); });
   function doNear() {
     if (!navigator.geolocation) { nearState = 'err'; relabel(); return; }
@@ -1409,6 +1411,11 @@ function setupServices(cat) {
     const nl = (near ? t('near_on') : t('near_me')).replace('📍', '').trim();   // butonul are doar simbolul; textul rămâne ca etichetă
     nearBtn.title = nl; nearBtn.setAttribute('aria-label', nl); nearBtn.setAttribute('aria-pressed', near);
     nearMsg.textContent = nearState ? t('near_' + nearState) : '';
+    if (mChip) {
+      $('.lbl', mChip).textContent = t('mobile_chip');
+      $('.n', mChip).textContent = items.filter(x => x.mobile).length;
+      mChip.title = t('mobile_only');
+    }
     fillSelects();
     $('.updated', panel).textContent = `${t('updated')} ${SERVICES.version} · ${t('svc_attr')}`;
   }
@@ -1421,11 +1428,14 @@ function setupServices(cat) {
         showDetail(); return true;
       }
       if (input.value) { input.value = ''; render(); return true; }
+      if (mobileOnly) { setMobile(false); return true; }
       if (SVC.city) { setLocation(SVC.code, ''); return true; }
       if (SVC.code) { setLocation('', ''); return true; }
       return false;
     },
     relabel() { relabel(); render(); showDetail(); },
+    toggleMobile() { setMobile(!mobileOnly); },
+    mobileOn() { return mobileOnly; },
     clearNear() { if (near || nearState) { near = false; nearState = ''; relabel(); } },   // butonul 📍 revine la normal, lista nu mai e ordonată după distanță
     sync() { if (selected && ((SVC.code && selected.code !== SVC.code) || (SVC.city && selected.city !== SVC.city))) selected = null; fillSelects(); render(); showDetail(); },
     reset() { items = svcItemsFor(cat); selected = null; relabel(); render(); showDetail(); },
