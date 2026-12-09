@@ -292,6 +292,7 @@ main{max-width:760px;margin:0 auto;padding:6px 16px 4px}
 </style>
 <script>/* tema aleasă cu butonul ☾ se aplică înainte de desenarea paginii (fără clipire) */
 try { var th = localStorage.getItem('theme'); if (th === 'dark' || th === 'light') document.documentElement.dataset.theme = th; } catch (e) {}</script>
+<style>.cc-oval{display:inline-flex;align-items:center;justify-content:center;min-width:2.3em;height:1.5em;padding:0 .3em;box-sizing:border-box;border:.1em solid #111;border-radius:50%;background:#fff;color:#111;font:700 .62em/1 Arial,Helvetica,sans-serif;letter-spacing:.04em;vertical-align:middle}</style>
 </head>
 <body>
 <header>
@@ -846,7 +847,8 @@ let TAXEEU = DATA.taxeeu || {categories: {}, names: {}, countries: [], borders: 
 let TAXEEU_DATA = TAXEEU.countries;
 const taxeeuLang2 = () => (lang === 'ro' ? 'ro' : 'en');   // sursa are doar RO+EN; FR/DE/IT recurg la EN
 const tlx = obj => (obj && (obj[taxeeuLang2()] || obj.en || obj.ro)) || '';
-const flagEmoji = code => String(code).toUpperCase().replace(/[A-Z]/g, c => String.fromCodePoint(127397 + c.charCodeAt(0)));
+const flagEmojiOk = (() => { try { const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d', {willReadFrequently: true}); x.font = '14px sans-serif'; x.textBaseline = 'top'; x.fillText(String.fromCodePoint(127479, 127476), 0, 0); const d = x.getImageData(0, 0, 16, 16).data; for (let i = 0; i < d.length; i += 4) if (d[i + 3] && (Math.abs(d[i] - d[i + 1]) > 30 || Math.abs(d[i + 1] - d[i + 2]) > 30)) return true; return false; } catch (e) { return true; } })();
+const flagEmoji = code => flagEmojiOk ? String(code).toUpperCase().replace(/[A-Z]/g, c => String.fromCodePoint(127397 + c.charCodeAt(0))) : `<b class="cc-oval">${String(code).toUpperCase()}</b>`;
 const taxeeuName = code => tlx(TAXEEU.names[code]) || code;
 const taxeeuCatLabel = cat => tlx(TAXEEU.categories[cat]) || cat;
 let selTaxeEU = null;
