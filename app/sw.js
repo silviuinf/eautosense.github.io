@@ -1,6 +1,6 @@
 // Service worker comun pentru variantele web (iPhone) ale aplicațiilor eSense.
 // Numele memoriei și lista fișierelor de bază sunt completate de scriptul de construire.
-const CACHE = 'eautosense-13b76d6d42';
+const CACHE = 'eautosense-e2001fb2c5';
 const CORE = ["./", "index.html", "harta.romania.js", "services.json", "manifest.webmanifest", "icons/icon-180.png", "icons/icon-192.png", "icons/icon-512.png"];
 
 self.addEventListener('install', e => {
