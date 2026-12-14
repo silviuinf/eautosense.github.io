@@ -1,8 +1,8 @@
 {
-  "versionCode": 46,
-  "versionName": "1.0.46",
+  "versionCode": 47,
+  "versionName": "1.0.47",
   "notes": {
-    "ro": "taxe drum EU.stiati ca.curiozitati",
-    "en": "EU road tolls. Did you know? Curiosities"
+    "ro": "taxe drum EU.curiozitati.verificare rechemare service link.",
+    "en": "EU road tolls. Curiosities. Service recall check link."
   }
 }
